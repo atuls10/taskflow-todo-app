@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobile screens par sahi scaling ke liye viewport meta tag -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- defer use karne se HTML load hone ke baad hi JS chalegi -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>My To-Do List</h1>
+    </header>
+
+    <!-- Task add karne ka form (Enter key aur Add button dono se submit hoga) -->
+    <form id="task-form" class="task-form">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="Add a new task..."
+        aria-label="New task"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn-add">Add</button>
+    </form>
+
+    <!-- Filter buttons aur Clear completed control -->
+    <section class="controls" aria-label="Task controls">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="active">Active</button>
+        <button type="button" class="filter-btn" data-filter="done">Done</button>
+      </div>
+      <button type="button" id="clear-done" class="btn-clear">Clear completed</button>
+    </section>
+
+    <!-- Khaali ul list jisme JS se tasks render honge -->
+    <ul id="task-list" class="task-list"></ul>
+
+    <!-- Bache hue tasks ka counter -->
+    <p id="task-counter" class="task-counter">0 left</p>
+  </main>
+</body>
+</html>
